@@ -153,7 +153,15 @@ The S3 backup job completed successfully, protecting the company data stored in 
 
 The EC2 & S3 restore jobs completed successfully
 
-![EC2-S3 Restore Job Completed](docs/screenshots/backup-jobs/ec2-s3-restore-completed.png)
+![EC2-S3 Restore Job Completed](docs/screenshots/restore-testing/ec2-s3-restore-completed.png)
+
+Restored EC2 instance
+
+![EC2-S3 Restore Job Completed](docs/screenshots/restore-testing/Restored-ec2.png)
+
+Restored S3 objects in a new bucket
+
+![EC2-S3 Restore Job Completed](docs/screenshots/restore-testing/Restored-s3-objects.png)
 
 ### Recovery Points
 
