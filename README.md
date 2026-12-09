@@ -138,6 +138,33 @@ This allows backup eligibility to be controlled through resource tagging.
 
 The company S3 bucket is explicitly assigned to the backup selection.
 
+## Recovery Objectives (RPO & RTO)
+
+The solution defines recovery objectives to support business continuity and minimize data loss and service downtime.
+
+### Recovery Objectives
+
+| Resource | RPO | Measured RTO |
+|---|---:|---:|
+| Amazon EC2 / EBS | 24 Hours | 20 Minutes |
+| Amazon S3 | 24 Hours | 35 Minutes |
+
+### Recovery Strategy
+
+- **EC2 / EBS:** Daily backups with 7-day retention and weekly backups with 28-day retention.
+- **Amazon S3:** Daily backups with 7-day retention.
+- **Recovery Validation:** Successfully restored an EC2 instance in approximately 20 minutes and recovered S3 data in approximately 35 minutes.
+- **Monitoring:** EventBridge and SNS provide notifications for completed and failed backup jobs.
+
+### Recovery Testing Results
+
+Practical restore tests were performed to validate the recovery procedures:
+
+- **EC2 Recovery:** Successfully restored the EC2 workload in approximately 20 minutes.
+- **S3 Recovery:** Successfully recovered the protected S3 data in approximately 35 minutes.
+
+> **Note:** RPO values represent design objectives based on the configured daily backup schedules, assuming successful backup completion. RTO values represent observed results from this project's restore tests and may vary depending on workload size, data volume, and AWS service conditions.
+
 ## Backup Execution Evidence
 
 The backup configuration was deployed and tested using AWS Backup. Both EC2 and S3 backup jobs completed successfully, and recovery points were generated for the protected resources.
