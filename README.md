@@ -34,7 +34,11 @@ The project uses AWS Backup as the central backup service, with separate backup 
 
 The infrastructure is organized into reusable Terraform modules.
 
-### Architecture Diagram
+## Architecture Diagram
+
+![CrowTech AWS Backup & Disaster Recovery Architecture](docs/architecture/crowtech-backup-dr.drawio.png)
+
+### Architecture Workflow
 
 ```mermaid
 flowchart TB
@@ -169,12 +173,10 @@ The infrastructure is organized into independent modules rather than placing all
 │   └── monitoring/
 ├── docs/
 │   ├── architecture/
-│   ├── screenshots/
-│   └── testing/
+│   ├── screenshots/   
 ├── versions.tf
 ├── providers.tf
 ├── variables.tf
-├── locals.tf
 ├── main.tf
 ├── outputs.tf
 ├── .gitignore
@@ -223,8 +225,8 @@ Test evidence and screenshots are maintained in the `docs/` directory.
 Clone the repository:
 
 ```bash
-git clone https://github.com/USERNAME/technova-backup-dr.git
-cd technova-backup-dr
+git clone https://github.com/Hatem979/crowtech-aws-backup-dr.git
+cd crowtech-aws-backup-dr
 ```
 
 Initialize Terraform:
