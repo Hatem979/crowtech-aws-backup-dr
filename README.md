@@ -138,6 +138,37 @@ This allows backup eligibility to be controlled through resource tagging.
 
 The company S3 bucket is explicitly assigned to the backup selection.
 
+## Backup Execution Evidence
+
+The backup configuration was deployed and tested using AWS Backup. Both EC2 and S3 backup jobs completed successfully, and recovery points were generated for the protected resources.
+
+### EC2 & S3 Backup
+
+The EC2 backup job completed successfully, confirming that the configured backup plan can protect the compute workload and its attached storage.
+The S3 backup job completed successfully, protecting the company data stored in the S3 bucket.
+
+![EC2-S3 Backup Job Completed](docs/screenshots/backup-jobs/ec2-s3-backup-completed.png)
+
+### EC2 & S3 Restore
+
+The EC2 & S3 restore jobs completed successfully
+
+![EC2-S3 Restore Job Completed](docs/screenshots/backup-jobs/ec2-s3-restore-completed.png)
+
+### Recovery Points
+
+Recovery points were generated and verified in the AWS Backup vault.
+
+![Backup Recovery Points](docs/screenshots/recovery-points/backup-recovery-points.png)
+
+### SNS Notifcations
+
+Confirmation of completed backup on my email
+
+![Confirmation-Notifications](docs/screenshots/notifications/ec2-sns-backup-completed-email.png)
+![Confirmation-Notifications](docs/screenshots/notifications/s3-sns-backup-completed-email.png)
+
+
 ### Backup Encryption
 
 The backup vault uses a customer-managed AWS KMS key with automatic key rotation enabled.
